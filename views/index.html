@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Assignment Submission Portal</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- Navigation/Header -->
+        <header class="app-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>CloudSubmit</span>
+            </div>
+            <nav>
+                <a href="/" class="nav-link active">Upload</a>
+                <a href="/submissions" class="nav-link">Admin View</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">Cloud Assignment Submission Portal</h1>
+                <p class="hero-subtitle">Securely submit assignments with AWS-powered storage.</p>
+            </section>
+
+            <!-- Upload Card -->
+            <section class="card upload-card">
+                <form id="uploadForm" class="upload-form">
+
+                    <div class="input-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" name="studentName" placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="category">Course Category</label>
+                        <select id="category" name="category" required
+                            style="width: 100%; padding: 0.875rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 1rem; font-family: inherit; transition: all var(--transition-fast); outline: none;">
+                            <option value="" disabled selected>Select a category...</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="General Science">General Science</option>
+                            <option value="History">History</option>
+                            <option value="Literature">Literature</option>
+                        </select>
+                    </div>
+
+                    <!-- Drag and Drop Area -->
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-zone-content">
+                            <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            <span class="drop-zone-text">Drag & Drop your file here</span>
+                            <span class="drop-zone-subtext">or click to browse</span>
+                            <span class="file-restrictions">Supported formats: PDF, DOC, DOCX (Max 10MB)</span>
+                        </div>
+                        <input type="file" id="fileInput" name="assignment" accept=".pdf,.doc,.docx" required hidden>
+                    </div>
+
+                    <!-- File Details (Hidden initially) -->
+                    <div class="file-details" id="fileDetails" style="display: none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                            <polyline points="13 2 13 9 20 9"></polyline>
+                        </svg>
+                        <span id="fileNameDisplay" class="file-name-display">filename.pdf</span>
+                        <button type="button" class="remove-file-btn" id="removeFileBtn" aria-label="Remove file">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Error Message Container (Hidden initially) -->
+                    <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+                    <!-- Upload Button & Progress -->
+                    <div class="action-group">
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+                            <span class="btn-text">Submit Assignment</span>
+                            <div class="spinner" id="btnSpinner" style="display: none;"></div>
+                        </button>
+
+                        <div class="progress-container" id="progressContainer" style="display:none;">
+                            <div class="progress-bar" id="progressBar"></div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Success Modal Popup -->
+    <div class="modal-overlay" id="successModal" style="display: none;">
+        <div class="modal-card">
+            <div class="success-icon-container">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                </svg>
+            </div>
+            <h2 class="modal-title">Success!</h2>
+            <p class="modal-text">Your assignment has been securely uploaded.</p>
+            <button class="btn btn-primary" id="closeModalBtn">Continue</button>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
